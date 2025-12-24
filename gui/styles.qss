@@ -1,0 +1,154 @@
+QMainWindow {
+    background: #0b1021;
+    color: #e7ecf5;
+    font-family: "Inter","Segoe UI";
+    font-size: 13px;
+}
+QStatusBar { background: #0d1326; color: #cdd6e5; border-top: 1px solid #1f2a40; }
+
+/* Header */
+QFrame#headerFrame {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #2b6ce8, stop:1 #0fc6e8);
+    border-radius: 14px;
+    border: 1px solid #5fb9ff;
+}
+QLabel#titleLbl { color: #fafdff; font-size: 22px; font-weight: 800; }
+QLabel#subtitleLbl { color: #e1e9f5; font-size: 12px; }
+
+/* Tabs */
+QTabWidget::pane {
+    border: 1px solid #1f2a40;
+    border-radius: 10px;
+    background: #0d1326;
+    padding: 4px;
+}
+QTabWidget::tab-bar { left: 4px; right: 4px; }
+QTabBar::tab {
+    background: #131b2f;
+    color: #d7deed;
+    padding: 6px 12px;
+    margin: 3px;
+    border-radius: 10px;
+    font-weight: 600;
+    min-width: 78px;
+}
+QTabBar::tab:selected { background: #2b6ce8; color: #fafdff; }
+QTabBar::tab:hover { background: #2358c4; color: #eaf1ff; }
+
+/* Cards */
+QFrame#cardProducts, QFrame#cardInventory, QFrame#cardLowStock {
+    border: 1px solid #1f2a40;
+    border-radius: 12px;
+    padding: 14px;
+    background: #121a2d;
+}
+QFrame#cardProducts:hover, QFrame#cardInventory:hover, QFrame#cardLowStock:hover {
+    border: 1px solid #2b6ce8;
+}
+QLabel#lblProdTitle, QLabel#lblInvTitle, QLabel#lblLowTitle {
+    font-size: 14px; font-weight: 600; color: #d7deed; qproperty-alignment: AlignCenter;
+}
+QLabel#lblProdCount, QLabel#lblInvCount, QLabel#lblLowCount {
+    font-size: 28px; font-weight: 800; color: #fafdff; qproperty-alignment: AlignCenter;
+}
+
+/* Bulletin */
+QLabel#lblBulletinTitle { font-size: 18px; font-weight: 800; color: #fafdff; }
+QPlainTextEdit#txtBulletin {
+    background: #0e172b;
+    color: #e7ecf5;
+    border: 1px solid #1f2a40;
+    border-radius: 10px;
+    padding: 10px;
+    min-height: 180px;
+    font-size: 14px;
+}
+
+/* Buttons */
+QPushButton {
+    background: #2b6ce8;
+    color: #fafdff;
+    border-radius: 9px;
+    padding: 8px 14px;
+    border: 1px solid #2356b8;
+    font-weight: 600;
+}
+QPushButton:hover { background: #2356b8; }
+QPushButton:pressed { background: #1b468f; }
+QPushButton#btnDeleteProduct,
+QPushButton#btnDeleteCategory,
+QPushButton#btnDeleteUnit,
+QPushButton#btnCancelImport,
+QPushButton#btnCancelExport,
+QPushButton#btnCancelTransfer {
+    background: #e65454; border: 1px solid #c63b3b;
+}
+QPushButton#btnDeleteProduct:hover,
+QPushButton#btnDeleteCategory:hover,
+QPushButton#btnDeleteUnit:hover,
+QPushButton#btnCancelImport:hover,
+QPushButton#btnCancelExport:hover,
+QPushButton#btnCancelTransfer:hover {
+    background: #cc3f3f;
+}
+
+/* Inputs */
+QLineEdit, QComboBox, QTextEdit, QPlainTextEdit {
+    background: #0f182d;
+    color: #e7ecf5;
+    border: 1px solid #1f2a40;
+    border-radius: 8px;
+    padding: 8px 10px;
+    selection-background-color: #2356b8;
+}
+QLineEdit:focus, QComboBox:focus, QTextEdit:focus, QPlainTextEdit:focus { border: 1px solid #2b6ce8; }
+QComboBox QAbstractItemView {
+    background: #0f182d;
+    color: #e7ecf5;
+    selection-background-color: #2356b8;
+    selection-color: #fafdff;
+    border: 1px solid #1f2a40;
+}
+
+/* Dialogs */
+QDialog {
+    background: #0f162a;
+    color: #e7ecf5;
+    border-radius: 10px;
+}
+QDialog QLabel { font-size: 13px; color: #e7ecf5; }
+QDialog QPushButton {
+    background: #2b6ce8; color: #fafdff;
+    border-radius: 8px; padding: 7px 12px; border: 1px solid #2356b8;
+    font-weight: 600;
+}
+QDialog QPushButton:hover { background: #2356b8; }
+QDialog QPushButton:pressed { background: #1b468f; }
+
+/* Tables */
+QTableWidget {
+    background: #0e172b;
+    color: #e7ecf5;
+    gridline-color: #1f2a40;
+    alternate-background-color: #101a31;
+    selection-background-color: #2356b8;
+    selection-color: #fafdff;
+    border: 1px solid #1f2a40;
+    border-radius: 10px;
+}
+QHeaderView::section {
+    background: #131c31;
+    color: #d7deed;
+    padding: 7px;
+    border: none;
+    border-right: 1px solid #1f2a40;
+    font-weight: 700;
+}
+QHeaderView::section:vertical {
+    background: #131c31;
+    border-right: 1px solid #1f2a40;
+}
+QTableCornerButton::section {
+    background: #131c31;
+    border: 1px solid #1f2a40;
+}

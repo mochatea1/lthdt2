@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1280</width><height>800</height></rect></property>
+  <property name="windowTitle"><string>Quản lý kho</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="layout_root" stretch="0,1">
+    <property name="leftMargin"><number>12</number></property>
+    <property name="rightMargin"><number>12</number></property>
+    <property name="topMargin"><number>10</number></property>
+    <property name="bottomMargin"><number>10</number></property>
+    <property name="spacing"><number>10</number></property>
+
+    <!-- Header -->
+    <item>
+     <widget class="QFrame" name="headerFrame">
+      <property name="frameShape"><enum>QFrame::StyledPanel</enum></property>
+      <layout class="QHBoxLayout" name="hl_header">
+       <property name="leftMargin"><number>14</number></property>
+       <property name="rightMargin"><number>14</number></property>
+       <property name="topMargin"><number>10</number></property>
+       <property name="bottomMargin"><number>10</number></property>
+       <item>
+        <layout class="QVBoxLayout" name="vl_header">
+         <property name="spacing"><number>2</number></property>
+         <item><widget class="QLabel" name="titleLbl"><property name="text"><string>Quản lý kho nội thất</string></property></widget></item>
+         <item><widget class="QLabel" name="subtitleLbl"><property name="text"><string>Dashboard • Sản phẩm • NCC • Tồn kho • Giao dịch</string></property></widget></item>
+        </layout>
+       </item>
+       <item alignment="Qt::AlignRight">
+        <widget class="QPushButton" name="btnRefresh"><property name="text"><string>⟳ Làm mới</string></property></widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+
+    <!-- Tabs -->
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex"><number>0</number></property>
+
+      <!-- Dashboard -->
+      <widget class="QWidget" name="tabDashboard">
+       <attribute name="title"><string>Dashboard</string></attribute>
+       <layout class="QVBoxLayout" name="vl_dash">
+        <property name="leftMargin"><number>8</number></property>
+        <property name="rightMargin"><number>8</number></property>
+        <property name="topMargin"><number>8</number></property>
+        <property name="bottomMargin"><number>8</number></property>
+        <property name="spacing"><number>10</number></property>
+
+        <!-- Bulletin -->
+        <item>
+         <layout class="QVBoxLayout" name="vl_bulletin">
+          <item><widget class="QLabel" name="lblBulletinTitle"><property name="text"><string>Bảng tin</string></property></widget></item>
+          <item><widget class="QPlainTextEdit" name="txtBulletin"><property name="placeholderText"><string>Nhập thông báo nội bộ...</string></property></widget></item>
+          <item alignment="Qt::AlignRight"><widget class="QPushButton" name="btnSaveBulletin"><property name="text"><string>Lưu bảng tin</string></property></widget></item>
+         </layout>
+        </item>
+
+        <item>
+         <layout class="QGridLayout" name="gridStats" rowstretch="0" columnstretch="1,1,1">
+          <property name="horizontalSpacing"><number>10</number></property>
+          <property name="verticalSpacing"><number>10</number></property>
+          <item row="0" column="0"><widget class="QFrame" name="cardProducts"><layout class="QVBoxLayout" name="vl_c1">
+            <item alignment="Qt::AlignCenter"><widget class="QLabel" name="lblProdTitle"><property name="text"><string>Sản phẩm</string></property></widget></item>
+            <item alignment="Qt::AlignCenter"><widget class="QLabel" name="lblProdCount"><property name="text"><string>0</string></property></widget></item>
+          </layout></widget></item>
+          <item row="0" column="1"><widget class="QFrame" name="cardInventory"><layout class="QVBoxLayout" name="vl_c2">
+            <item alignment="Qt::AlignCenter"><widget class="QLabel" name="lblInvTitle"><property name="text"><string>Tồn kho</string></property></widget></item>
+            <item alignment="Qt::AlignCenter"><widget class="QLabel" name="lblInvCount"><property name="text"><string>0</string></property></widget></item>
+          </layout></widget></item>
+          <item row="0" column="2"><widget class="QFrame" name="cardLowStock"><layout class="QVBoxLayout" name="vl_c3">
+            <item alignment="Qt::AlignCenter"><widget class="QLabel" name="lblLowTitle"><property name="text"><string>Sắp hết hàng</string></property></widget></item>
+            <item alignment="Qt::AlignCenter"><widget class="QLabel" name="lblLowCount"><property name="text"><string>0</string></property></widget></item>
+          </layout></widget></item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- Các tab khác giữ nguyên như trước -->
+      <widget class="QWidget" name="tabProducts">
+       <attribute name="title"><string>Sản phẩm</string></attribute>
+       <layout class="QVBoxLayout" name="vl_prod">
+        <item><layout class="QHBoxLayout" name="hl_prod_actions">
+          <item><widget class="QLineEdit" name="txtSearchProduct"><property name="placeholderText"><string>Tìm kiếm...</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnSearchProduct"><property name="text"><string>Tìm</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddProduct"><property name="text"><string>Thêm</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnDeleteProduct"><property name="text"><string>Xóa</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblProducts"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabSuppliers">
+       <attribute name="title"><string>Nhà cung cấp</string></attribute>
+       <layout class="QVBoxLayout" name="vl_sup">
+        <item><layout class="QHBoxLayout" name="hl_sup_actions">
+          <item><widget class="QLineEdit" name="txtSearchSupplier"><property name="placeholderText"><string>Tìm kiếm...</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnSearchSupplier"><property name="text"><string>Tìm</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddSupplier"><property name="text"><string>Thêm NCC</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddRep"><property name="text"><string>Thêm đại diện</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblSuppliers"/></item>
+        <item><widget class="QTableWidget" name="tblReps"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabCategories">
+       <attribute name="title"><string>Danh mục</string></attribute>
+       <layout class="QVBoxLayout" name="vl_cat">
+        <item><layout class="QHBoxLayout" name="hl_cat_actions">
+          <item><widget class="QPushButton" name="btnAddCategory"><property name="text"><string>Thêm</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnDeleteCategory"><property name="text"><string>Xóa</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblCategories"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabUnits">
+       <attribute name="title"><string>Đơn vị tính</string></attribute>
+       <layout class="QVBoxLayout" name="vl_unit">
+        <item><layout class="QHBoxLayout" name="hl_unit_actions">
+          <item><widget class="QPushButton" name="btnAddUnit"><property name="text"><string>Thêm</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnDeleteUnit"><property name="text"><string>Xóa</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblUnits"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabStorages">
+       <attribute name="title"><string>Kho</string></attribute>
+       <layout class="QVBoxLayout" name="vl_storage">
+        <item><layout class="QHBoxLayout" name="hl_storage_actions">
+          <item><widget class="QLineEdit" name="txtSearchStorage"><property name="placeholderText"><string>Tìm kho...</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnSearchStorage"><property name="text"><string>Tìm</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddStorage"><property name="text"><string>Thêm</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblStorages"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabInventory">
+       <attribute name="title"><string>Tồn kho</string></attribute>
+       <layout class="QVBoxLayout" name="vl_inv">
+        <item><layout class="QHBoxLayout" name="hl_inv_actions">
+          <item><widget class="QLineEdit" name="txtSearchInventory"><property name="placeholderText"><string>Tìm tồn...</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnSearchInventory"><property name="text"><string>Tìm</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAdjustStock"><property name="text"><string>Điều chỉnh</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblInventory"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabImports">
+       <attribute name="title"><string>Phiếu nhập</string></attribute>
+       <layout class="QVBoxLayout" name="vl_imp">
+        <item><layout class="QHBoxLayout" name="hl_imp_actions">
+          <item><widget class="QPushButton" name="btnAddImport"><property name="text"><string>Tạo phiếu</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnApproveImport"><property name="text"><string>Duyệt</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnCompleteImport"><property name="text"><string>Hoàn thành</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnCancelImport"><property name="text"><string>Hủy</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddImportDetail"><property name="text"><string>Thêm chi tiết</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblImports"/></item>
+        <item><widget class="QTableWidget" name="tblImportDetails"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabExports">
+       <attribute name="title"><string>Phiếu xuất</string></attribute>
+       <layout class="QVBoxLayout" name="vl_exp">
+        <item><layout class="QHBoxLayout" name="hl_exp_actions">
+          <item><widget class="QPushButton" name="btnAddExport"><property name="text"><string>Tạo phiếu</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnApproveExport"><property name="text"><string>Duyệt</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnCompleteExport"><property name="text"><string>Hoàn thành</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnCancelExport"><property name="text"><string>Hủy</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddExportDetail"><property name="text"><string>Thêm chi tiết</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblExports"/></item>
+        <item><widget class="QTableWidget" name="tblExportDetails"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabTransfers">
+       <attribute name="title"><string>Phiếu chuyển</string></attribute>
+       <layout class="QVBoxLayout" name="vl_trf">
+        <item><layout class="QHBoxLayout" name="hl_trf_actions">
+          <item><widget class="QPushButton" name="btnAddTransfer"><property name="text"><string>Tạo phiếu</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnApproveTransfer"><property name="text"><string>Duyệt</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnCompleteTransfer"><property name="text"><string>Hoàn thành</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnCancelTransfer"><property name="text"><string>Hủy</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddTransferDetail"><property name="text"><string>Thêm chi tiết</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblTransfers"/></item>
+        <item><widget class="QTableWidget" name="tblTransferDetails"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabUsers">
+       <attribute name="title"><string>Người dùng</string></attribute>
+       <layout class="QVBoxLayout" name="vl_users">
+        <item><layout class="QHBoxLayout" name="hl_users_actions">
+          <item><widget class="QPushButton" name="btnAddUser"><property name="text"><string>Thêm user</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnActivateUser"><property name="text"><string>Kích hoạt</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnDeactivateUser"><property name="text"><string>Vô hiệu</string></property></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="tblUsers"/></item>
+       </layout>
+      </widget>
+
+      <widget class="QWidget" name="tabLogs">
+       <attribute name="title"><string>Logs</string></attribute>
+       <layout class="QVBoxLayout" name="vl_logs">
+        <item><widget class="QTableWidget" name="tblLogs"/></item>
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

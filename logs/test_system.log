@@ -1,0 +1,24 @@
+[2025-12-15 12:49:57] [INFO] system: Start comprehensive test
+[2025-12-15 12:49:57] [SUCCESS] admin: Đăng nhập hệ thống
+[2025-12-15 12:49:57] [SUCCESS] admin: Tạo Product - P00001
+[2025-12-15 12:49:57] [SUCCESS] admin: Duyệt phiếu Import - IMP00001
+[2025-12-15 12:49:57] [SUCCESS] staff: Hoàn thành phiếu Export - EXP00001
+[2025-12-15 12:49:57] [WARNING] system: Test warning
+[2025-12-15 12:49:57] [ERROR] system: Test error
+[2025-12-15 12:49:57] [SUCCESS] system: All tests completed successfully
+[2025-12-15 12:50:11] [INFO] system: Start comprehensive test
+[2025-12-15 12:50:11] [SUCCESS] admin: Đăng nhập hệ thống
+[2025-12-15 12:50:11] [SUCCESS] admin: Tạo Product - P00001
+[2025-12-15 12:50:11] [SUCCESS] admin: Duyệt phiếu Import - IMP00001
+[2025-12-15 12:50:11] [SUCCESS] staff: Hoàn thành phiếu Export - EXP00001
+[2025-12-15 12:50:11] [WARNING] system: Test warning
+[2025-12-15 12:50:11] [ERROR] system: Test error
+[2025-12-15 12:50:11] [SUCCESS] system: All tests completed successfully
+[2025-12-15 12:50:12] [INFO] system: Start comprehensive test
+[2025-12-15 12:50:12] [SUCCESS] admin: Đăng nhập hệ thống
+[2025-12-15 12:50:12] [SUCCESS] admin: Tạo Product - P00001
+[2025-12-15 12:50:12] [SUCCESS] admin: Duyệt phiếu Import - IMP00001
+[2025-12-15 12:50:12] [SUCCESS] staff: Hoàn thành phiếu Export - EXP00001
+[2025-12-15 12:50:12] [WARNING] system: Test warning
+[2025-12-15 12:50:12] [ERROR] system: Test error
+[2025-12-15 12:50:12] [SUCCESS] system: All tests completed successfully
